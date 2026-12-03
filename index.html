@@ -105,6 +105,8 @@
     cursor: zoom-in;
   }
   canvas.thumb{ cursor: default; }
+  .media .cap{ margin-top: .25rem; font-size: .75rem; line-height: 1rem; color: #8d7862; }
+  .paper{ display: block; font-size: .75rem; line-height: 1rem; font-style: italic; margin-top: .125rem; }
   .media{ position: relative; flex-shrink: 0; }
   .media .thumb{ display: block; }
   .row > .media{ width: 100%; }
@@ -159,7 +161,7 @@
     h2{ font-size: 1.125rem; line-height: 1.75rem; }
     .research, .projects{ font-size: 1rem; line-height: 1.5rem; }
     .thumb{ width: 10rem; height: 6rem; }
-    .authors, .meta, .projects .line{ font-size: .875rem; line-height: 1.25rem; }
+    .authors, .meta, .projects .line, .paper{ font-size: .875rem; line-height: 1.25rem; }
     .abs{ font-size: .875rem; line-height: 1.25rem; }
     .foot{ margin-top: 3.5rem; }
   }
@@ -251,13 +253,13 @@
                 <div class="body">
                   <div>
                     <span class="title">Human-in-the-Loop Tuning of a Powered Ankle-Foot Prosthesis</span><br>
-                    <!-- full IROS author list still to be added -->
-                    <span class="authors"><strong>Aditya Hansoty</strong></span>
+                    <span class="authors">Ronak Vyas, Choonghyun Son, Hyeongkeun Jeong, <strong>Aditya Hansoty</strong>, Tristan Kenny</span>
+                    <span class="paper">&ldquo;Visual Guidance During Human-in-the-Loop Optimization of Ankle-Foot Prosthesis Stiffness: Preliminary Effects on Gait Symmetry&rdquo;</span>
                     <p class="abs">Designed and CNC-machined the prosthesis's threaded encoder caps in SolidWorks, ran its TwinCAT control, and led 100 Hz Vicon gait capture across 10 human-subject trials with EMG, ECG, and metabolic data.</p>
                   </div>
                   <div class="meta">
                     <div>Rehabilitation Robotics Lab, UIC</div>
-                    <div class="muted">IROS 2026 workshop</div>
+                    <div class="muted">IROS 2026 Workshop on Robotic Leg Prostheses</div>
                   </div>
                 </div>
               </div>
@@ -293,6 +295,7 @@
               <div class="row">
                 <div class="media">
                   <canvas class="thumb nn" role="img" aria-label="Animation: IMU signals pass through a neural network that outputs knee angle over the gait cycle"></canvas>
+                  <div class="cap">Illustration.</div>
                 </div>
                 <div class="body">
                   <div>
