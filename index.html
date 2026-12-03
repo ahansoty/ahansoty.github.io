@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Hansoty</title>
 <meta name="theme-color" content="#F6F1E8">
-<meta name="description" content="Aditya Hansoty, biomedical engineering student working on prosthetics, medical devices, and machine learning.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Aditya Hansoty, biomedical engineering student at the University of Michigan building wearables, prosthetics, and exoskeletons with hardware, signal processing, and machine learning.">
 <link rel="canonical" href="https://ahansoty.github.io/">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,31 +17,28 @@
 <meta property="og:url" content="https://ahansoty.github.io/">
 <meta property="og:site_name" content="Aditya Hansoty">
 <meta property="og:title" content="Aditya Hansoty">
-<meta property="og:description" content="Biomedical Engineering @ University of Michigan">
+<meta property="og:description" content="Biomedical engineering at the University of Michigan. Wearables, prosthetics, and exoskeletons.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Aditya Hansoty">
-<meta name="twitter:description" content="Biomedical Engineering @ University of Michigan">
+<meta name="twitter:description" content="Biomedical engineering at the University of Michigan. Wearables, prosthetics, and exoskeletons.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 
 <style>
   :root{
     --ground: #F6F1E8;
     --sunk:   #ECE5D8;
     --ink:    #1F1B17;
-    --body:   #514840;
-    --muted:  #948877;
+    --body:   #4F463E;
+    --muted:  #746858;
     --rule:   #DFD6C6;
     --signal: #B9451F;
 
     --display: "Instrument Serif", Georgia, serif;
     --text:    "Newsreader", Georgia, serif;
-    --mono:    "IBM Plex Mono", ui-monospace, monospace;
-
-    --rail: 112px;
-    --gap:  52px;
+    --mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
 
   *{ box-sizing: border-box; }
@@ -51,963 +49,579 @@
     background: var(--ground);
     color: var(--body);
     font-family: var(--text);
-    font-size: 19px;
-    line-height: 1.62;
+    font-size: 18px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
   }
+  body.locked{ overflow: hidden; }
 
   ::selection{ background: rgba(185,69,31,.18); }
-  a{ color: inherit; }
-
-  :focus-visible{
-    outline: 2px solid var(--signal);
-    outline-offset: 2px;
-  }
+  a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s ease, text-decoration-color .15s ease; }
+  a:hover{ color: var(--signal); text-decoration-color: var(--signal); }
+  :focus-visible{ outline: 2px solid var(--signal); outline-offset: 3px; }
 
   .page{
-    max-width: 860px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 96px max(28px, env(safe-area-inset-left)) 120px max(28px, env(safe-area-inset-right));
-    position: relative;
+    padding: 80px 24px 64px;
   }
 
-  /* ---------- linear rail ----------
-     The margin column is a linear stage. The carriage rides it as
-     you scroll, and each section marker is a stop along the way. */
+  /* ---------- header ---------- */
 
-  .stage-rail{
-    position: fixed;
-    top: 16vh;
-    height: 68vh;
-    width: 1px;
-    background: var(--rule);
-    pointer-events: none;
-    z-index: 5;
+  .top{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
   }
-  .carriage{
-    position: absolute;
-    left: -9px;
-    top: 0;
-    width: 19px;
-    height: 19px;
-    display: block;
-    pointer-events: auto;
-    cursor: grab;
-    touch-action: none;
-    will-change: transform;
-  }
-  .carriage:active{ cursor: grabbing; }
-  body.dragging{ user-select: none; }
-  .carriage .cog{ fill: var(--ink); }
-  .carriage .bore{ fill: var(--ground); }
-  .carriage .hub{ fill: var(--signal); }
-
-  /* mono rail in the margin, everything else on one left edge */
-  .row{
-    display: grid;
-    grid-template-columns: var(--rail) 1fr;
-    column-gap: var(--gap);
-  }
-  .row > .content{ grid-column: 2; min-width: 0; }
-
-  .rail{
-    grid-column: 1;
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: 11px;
-    padding-left: 26px;
-    margin: 0;
-    transition: color .3s ease;
-  }
-  .rail.active{ color: var(--ink); }
-
-  /* ---------- portrait ---------- */
-
-  .portrait{
-    grid-column: 1;
-    position: relative;
-    margin: 5px 0 0;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background: var(--sunk);
-    border: 1px solid var(--rule);
-    overflow: hidden;
-    align-self: start;
-    display: grid;
-    place-items: center;
-  }
-  .portrait img{
-    grid-area: 1 / 1;
-    width: 100%; height: 100%;
-    object-fit: cover; display: block;
-    filter: grayscale(.55) contrast(1.03) saturate(1.08);
-    mix-blend-mode: multiply;
-    transition: filter .45s ease;
-  }
-  .portrait::after{
-    content: '';
-    position: absolute; inset: 0;
-    background: var(--signal);
-    mix-blend-mode: color;
-    opacity: .07;
-    pointer-events: none;
-    transition: opacity .45s ease;
-  }
-  .portrait:hover img{ filter: none; }
-  .portrait:hover::after{ opacity: 0; }
-  .hint{
-    grid-area: 1 / 1;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ---------- masthead ---------- */
-
-  .kicker{
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .2em;
-    color: var(--muted);
-    margin: 0 0 13px 3px;
-  }
-
   h1{
     font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(46px, 13.5vw, 88px);
-    line-height: .92;
-    letter-spacing: -.02em;
+    font-size: clamp(44px, 9vw, 64px);
+    line-height: 1;
+    letter-spacing: -.01em;
     color: var(--ink);
     margin: 0;
   }
-
-  .links{ display: flex; gap: 17px; margin: 26px 0 0 2px; }
-
-  .links a{
-    display: inline-flex;
-    color: var(--ink);
-    opacity: .72;
-    transition: opacity .18s ease, color .18s ease, transform .18s ease;
-  }
-  .links a:hover{ opacity: 1; color: var(--signal); transform: translateY(-2px); }
-  .links svg{ width: 21px; height: 21px; display: block; }
-
-  /* ---------- the signal rule ----------
-     The line under the masthead is the page's divider and a live
-     muscle trace: quiet at rest, firing when the page is used. */
-
-  .chain{
+  .links{
     display: flex;
-    align-items: center;
-    margin: 46px 0 0;
-    height: 34px;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 13.5px;
   }
-  .chain canvas{
-    flex: 1 1 auto;
-    display: block;
-    width: 100%;
-    height: 34px;
-  }
-
-  /* ---------- about ---------- */
-
-  .about{ margin-top: 66px; }
-  .about p{ margin: 0 0 15px; max-width: 58ch; }
-  .about p:last-child{ margin-bottom: 0; }
-  .about strong{ font-weight: 500; color: var(--ink); }
-
-  .about a, .blurb a{
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--muted);
-    transition: border-color .18s ease, color .18s ease;
-  }
-  .about a:hover, .blurb a:hover{ color: var(--signal); border-color: var(--signal); }
-
-  /* ---------- work ---------- */
-
-  .work{ margin-top: 62px; }
-
-  .stage{ position: relative; }
-  .viewport{
+  .links a{ text-decoration-color: var(--muted); }
+  .portrait{
+    flex: 0 0 auto;
+    width: 120px;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border-radius: 3px;
     overflow: hidden;
-    margin: 0 -88px;
-    padding: 0 88px;
+    background: var(--sunk);
   }
-  .stage{ position: relative; }
+  .portrait img{ width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .track{
-    display: flex;
-    transition: transform .5s cubic-bezier(.22,.68,.28,1);
-  }
+  .bio{ margin: 36px 0 0; max-width: 62ch; }
+  .bio p{ margin: 0 0 12px; }
 
-  /* the cards either side stay in view, set back and dimmed, but
-     the same size as the active card so nothing jumps as it centres */
-  .card{
-    flex: 0 0 100%;
-    min-width: 100%;
-    margin-right: 3%;
-    background: var(--ground);
-    opacity: .26;
-    transition: opacity .5s ease, filter .5s ease;
-    filter: blur(1px);
-  }
-  .card.current{
-    opacity: 1;
-    filter: none;
-  }
-  .card:not(.current){ cursor: pointer; }
-  @media (prefers-reduced-motion: reduce){
-    .card, .track{ transition: none; }
+  /* ---------- sections ---------- */
+
+  h2{
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 64px 0 4px;
   }
 
   .media{
-    margin: 0 0 12px;
+    position: relative;
+    margin: 0;
     aspect-ratio: 16 / 10;
     background: var(--sunk);
+    border-radius: 3px;
     overflow: hidden;
-    display: grid;
-    place-items: center;
+    cursor: zoom-in;
   }
   .media img, .media video{
     width: 100%; height: 100%;
-    object-fit: cover; display: block;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
   }
+  .media.contain img{ object-fit: contain; }
 
-  .card-body{ padding: 0; }
-
-  .meta{
-    font-family: var(--mono);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 9px;
-  }
-  .meta b{ color: var(--signal); font-weight: 500; }
-
-  .card h3{
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: 31px;
-    line-height: 1.14;
-    color: var(--ink);
-    margin: 0 0 11px;
-  }
-
-  .blurb{ margin: 0 0 16px; max-width: 56ch; }
-
-  /* ---------- per-card gallery ---------- */
-
-  .strip{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
-  }
-  .thumb{
-    appearance: none;
-    width: 66px; height: 46px;
+  .folder{
+    position: absolute;
+    top: 0; right: 0;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
     padding: 0;
     border: 1px solid var(--rule);
-    background: var(--sunk) center/cover no-repeat;
+    border-radius: 3px;
+    background: var(--ground);
+    color: var(--ink);
     cursor: pointer;
-    opacity: .5;
-    transition: opacity .2s ease, border-color .2s ease;
+    transition: color .15s ease, border-color .15s ease, background .15s ease;
   }
-  .thumb:hover{ opacity: .85; }
-  .thumb.is-on{ opacity: 1; border-color: var(--ink); }
+  .folder:hover{ color: var(--signal); border-color: var(--signal); }
+  .folder svg{ width: 19px; height: 19px; display: block; }
 
-  .media img{ cursor: zoom-in; }
+  .where, .tag, .more{ font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+  .where{ color: var(--muted); margin: 0 0 10px; }
 
-  .lightbox{
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(31, 27, 23, .9);
-    display: none;
-    place-items: center;
-    padding: 5vh 5vw;
-    cursor: zoom-out;
+  h3{
+    font-family: var(--text);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 4px;
   }
-  .lightbox.open{ display: grid; }
-  .lightbox img, .lightbox video{
-    max-width: 100%;
-    max-height: 84vh;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-  }
-  .lightbox .hide{ display: none; }
 
-  /* clips get a play marker on the thumbnail */
-  .thumb{ position: relative; }
-  .thumb[data-video]::after{
-    content: '';
-    position: absolute;
-    left: 50%; top: 50%;
-    transform: translate(-50%, -50%);
-    border-left: 11px solid rgba(246,241,232,.95);
-    border-top: 7px solid transparent;
-    border-bottom: 7px solid transparent;
-    filter: drop-shadow(0 0 2px rgba(31,27,23,.6));
-  }
-  .lb-cap{
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #CFC6B8;
-    text-align: center;
-    margin: 16px 0 0;
-  }
-  .lb-nav{
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    appearance: none;
-    background: none;
-    border: 0;
-    color: #ECE5D8;
-    font-size: 40px;
-    line-height: 1;
-    padding: 12px 20px;
-    cursor: pointer;
-    opacity: .6;
-  }
-  .lb-nav:hover{ opacity: 1; }
-  .lb-prev{ left: 1vw; }
-  .lb-next{ right: 1vw; }
+  .more{ margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .more a{ text-decoration: none; }
+  .more a::before{ content: "["; color: var(--muted); }
+  .more a::after{ content: "]"; color: var(--muted); }
 
-  /* ---------- not-built-yet card ---------- */
+  .tag{
+    display: inline-block;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1px 7px;
+    margin: 6px 6px 0 0;
+    white-space: nowrap;
+  }
+  .tag.live{ color: var(--signal); border-color: rgba(185,69,31,.4); }
 
-  .soon{ display: grid; place-items: center; }
-  .soon-inner{
+  /* research: media left, text right */
+
+  .research{
+    position: relative;
+    padding: 30px 0 34px;
+    border-top: 1px solid var(--rule);
+  }
+  .research:first-of-type{ border-top: 0; padding-top: 22px; }
+  .research .folder{
+    top: 32px; right: 10px;
+    width: 38px; height: 38px;
+    background: rgba(246,241,232,.92);
+    border-color: transparent;
+  }
+  .research:first-of-type .folder{ top: 24px; }
+  .media-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+  .media-row.one{ grid-template-columns: 1fr; }
+  .research .text{ max-width: 66ch; }
+  .research p.abs{ margin: 10px 0 0; }
+
+  .pubs{ list-style: none; margin: 16px 0 0; padding: 0; }
+  .pubs li{ margin: 0 0 14px; padding-left: 14px; border-left: 2px solid var(--rule); }
+  .pubs li:last-child{ margin-bottom: 0; }
+  .pub-title{ display: block; color: var(--ink); font-size: 16.5px; line-height: 1.4; }
+  .authors{ display: block; font-size: 15.5px; }
+  .authors b{ color: var(--ink); font-weight: 500; }
+
+  /* projects: three cards */
+
+  .projects{
     display: grid;
-    justify-items: center;
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 22px;
+    margin-top: 26px;
   }
-  .cone{
-    width: 58px; height: 58px;
-    display: block;
-    transform-origin: 50% 88%;
-    animation: tip 3.6s ease-in-out infinite;
+  .project{ position: relative; min-width: 0; }
+  .project .folder{
+    top: 8px; right: 8px;
+    width: 36px; height: 36px;
+    background: rgba(246,241,232,.92);
+    border-color: transparent;
   }
-  .cone .shell{ fill: var(--signal); }
-  .cone .stripe{ fill: var(--ground); }
-  .cone .base{ fill: var(--ink); }
-  @keyframes tip{
-    0%, 100%{ transform: rotate(-4deg); }
-    50%     { transform: rotate(4deg); }
+  .project h3{ margin-top: 14px; }
+  .project p{ margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+  .result{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--signal);
+    margin: 10px 0 0;
   }
-  .soon-label{
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0;
-  }
-  @media (prefers-reduced-motion: reduce){
-    .cone{ animation: none; }
+  .result::before{
+    content: "";
+    flex: 0 0 auto;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    transform: translateY(-1px);
   }
 
-  .tags{
-    font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .01em;
-    color: var(--muted);
-    margin: 0;
-    padding-top: 14px;
+  @media (hover: hover){
+    .project:hover .media img, .project:hover .media video{ transform: scale(1.035); }
+  }
+
+  footer{
+    margin-top: 80px;
+    padding-top: 18px;
     border-top: 1px solid var(--rule);
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
     justify-content: space-between;
-    gap: 6px 14px;
-  }
-  .tags .note{
-    color: var(--ink);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    font-size: 9.5px;
-    white-space: nowrap;
-  }
-
-  /* ---------- carousel controls, always in view ---------- */
-
-  .controls{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin: 0 0 18px;
-  }
-
-  .ticks{ display: flex; align-items: center; gap: 7px; }
-  .ticks button{
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 8px 0;
-    cursor: pointer;
-  }
-  .ticks i{
-    display: block;
-    width: 26px; height: 2px;
-    background: var(--rule);
-    transition: background .25s ease, width .25s ease;
-  }
-  .ticks button[aria-current="true"] i{ background: var(--signal); width: 38px; }
-  .ticks button:hover i{ background: var(--muted); }
-
-  .count{
+    gap: 6px 20px;
     font-family: var(--mono);
-    font-size: 10.5px;
-    letter-spacing: .16em;
+    font-size: 12.5px;
     color: var(--muted);
-    margin-left: 6px;
   }
-  .count b{ color: var(--ink); font-weight: 500; }
 
-  .arrows{ display: flex; gap: 8px; }
-  .arrows button{
+  /* ---------- gallery ---------- */
+
+  .lb{
+    position: fixed; inset: 0; z-index: 50;
+    display: none;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    background: #181512;
+    color: #EDE6D9;
+  }
+  .lb.open{ display: grid; }
+  .lb-bar{
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px 0 20px;
+    font-family: var(--mono); font-size: 12.5px;
+    color: #BDB3A3;
+  }
+  .lb-title{ flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-tools{ flex: 0 0 auto; display: flex; align-items: center; }
+  .lb button{
     appearance: none;
-    background: var(--ground);
-    border: 1px solid var(--rule);
-    width: 40px; height: 36px;
+    width: 44px; height: 44px;
     display: grid; place-items: center;
+    padding: 0;
+    border: 0; border-radius: 3px;
+    background: transparent;
+    color: #EDE6D9;
     cursor: pointer;
-    color: var(--ink);
-    transition: border-color .16s ease, color .16s ease, background .16s ease;
+    opacity: .75;
   }
-  .arrows button:hover{
-    background: var(--signal);
-    border-color: var(--signal);
-    color: #fff;
+  .lb button:hover, .lb button:focus-visible{ opacity: 1; background: rgba(237,230,217,.08); }
+  .lb button svg{ width: 22px; height: 22px; }
+  .lb-stage{
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    min-height: 0;
+    padding: 12px 64px;
+    touch-action: pan-y;
   }
-  .arrows svg{ width: 15px; height: 15px; }
+  .lb-stage img, .lb-stage video{
+    grid-area: 1 / 1;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0; min-height: 0;
+    object-fit: contain;
+    display: block;
+    border-radius: 2px;
+    background: #111;
+  }
+  .lb-prev, .lb-next{ position: absolute; top: 50%; transform: translateY(-50%); }
+  .lb-prev{ left: 10px; }
+  .lb-next{ right: 10px; }
+  .lb-cap{
+    margin: 0 auto;
+    padding: 4px 20px 22px;
+    max-width: 70ch;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .lb-count{ font-family: var(--mono); font-size: 12px; color: #9E9484; margin-right: 10px; }
 
   /* ---------- small screens ---------- */
+
   @media (max-width: 720px){
-    body{ font-size: 18px; }
-    .page{ padding: 58px 20px 84px; }
-    .row{ grid-template-columns: 1fr; }
-    .row > .content{ grid-column: 1; }
-    .rail{ grid-column: 1; padding: 0 0 12px 0; }
-    .stage-rail{ display: none; }
-    .portrait{ width: 76px; margin: 0 0 22px; }
-    #prev{ transform: none; margin-left: 10px; }
-    #next{ transform: none; margin-right: 10px; }
-    .arrows button{ width: 38px; height: 38px; background: rgba(246,241,232,.94); }
-    .card h3{ font-size: 27px; }
-    .card-body{ padding: 0; }
-    .chain{ margin-top: 34px; height: 28px; }
-    .chain canvas{ height: 28px; }
-    .about{ margin-top: 46px; }
-    .work{ margin-top: 48px; }
-    .portrait{ width: 88px; }
-    .arrows button{ width: 44px; height: 44px; }
-    .viewport{ margin: 0 -24px; padding: 0 24px; }
-    .card{ flex-basis: 92%; min-width: 92%; margin-right: 3%; }
-    .controls{ margin-bottom: 14px; }
-    .ticks i{ width: 20px; }
-    .ticks button[aria-current="true"] i{ width: 30px; }
-    .media{ margin-bottom: 10px; }
-    .thumb{ width: 58px; height: 40px; }
+    .page{ padding: 48px 18px 48px; }
+    .media-row{ grid-template-columns: 1fr; gap: 8px; }
+    .media-row .media + .media{ display: none; }
+    .projects{ grid-template-columns: 1fr; gap: 40px; }
+    h2{ margin-top: 52px; }
+  }
+  @media (max-width: 480px){
+    .top{ align-items: flex-start; }
+    .portrait{ width: 84px; }
+    .links{ gap: 4px 16px; }
+    .lb-stage{ padding: 8px 0; }
+    .lb-prev, .lb-next{ top: auto; bottom: -52px; transform: none; }
+    .lb-cap{ padding: 10px 64px 22px; font-size: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ transition: none !important; }
   }
 </style>
 </head>
 
 <body>
-<main class="page">
+<main class="page" id="main">
 
-  <div class="stage-rail" aria-hidden="true">
-    <svg class="carriage" viewBox="0 0 32 32">
-      <g class="cog">
-        <circle cx="16" cy="16" r="9.4"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(45 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(90 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(135 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(180 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(225 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(270 16 16)"/>
-        <rect x="14.1" y="1.6" width="3.8" height="5.4" rx=".8" transform="rotate(315 16 16)"/>
-      </g>
-      <circle class="bore" cx="16" cy="16" r="5"/>
-      <circle class="hub"  cx="16" cy="16" r="2.2"/>
-    </svg>
-  </div>
-
-  <header class="row">
-    <figure class="portrait">
-      <img src="media/portrait-2026.jpg" alt="Aditya Hansoty" onerror="this.remove()">
-    </figure>
-
-    <div class="content">
-      <p class="kicker">hello, my name is</p>
+  <header class="top">
+    <div>
       <h1>Aditya Hansoty</h1>
-
-      <nav class="links" aria-label="Contact">
-        <a href="mailto:adihansoty@gmail.com" aria-label="Email" data-fires>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 5.9L19.8 6H4.2ZM20 7.8l-7.4 5.6a1 1 0 0 1-1.2 0L4 7.8V18h16V7.8Z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/adityahansoty/" aria-label="LinkedIn" target="_blank" rel="noopener" data-fires>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95C20.5 8.75 22 10.9 22 14.2V21h-4v-6c0-1.6-.03-3.65-2.25-3.65-2.25 0-2.6 1.73-2.6 3.53V21H9V9Z"/></svg>
-        </a>
-        <a href="resume.pdf" aria-label="Resume (PDF)" target="_blank" rel="noopener" data-fires>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h7.6L20 8.4V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm7 2H7v16h11V9h-4a1 1 0 0 1-1-1V4Zm2 .8V7h2.2L15 4.8ZM8.5 12h7v1.8h-7V12Zm0 3.4h7v1.8h-7v-1.8Z"/></svg>
-        </a>
-        <a href="https://github.com/ahansoty" aria-label="GitHub" target="_blank" rel="noopener" data-fires>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49v-1.9c-2.84.62-3.44-1.2-3.44-1.2-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.91 1.57 2.4 1.12 2.99.86.09-.66.36-1.12.65-1.38-2.27-.26-4.65-1.14-4.65-5.06 0-1.12.4-2.03 1.05-2.75-.1-.26-.46-1.3.1-2.71 0 0 .86-.28 2.81 1.05a9.7 9.7 0 0 1 5.12 0c1.95-1.33 2.8-1.05 2.8-1.05.57 1.41.21 2.45.11 2.71.66.72 1.05 1.63 1.05 2.75 0 3.93-2.39 4.8-4.67 5.05.37.32.7.94.7 1.9v2.82c0 .27.19.6.71.49A10.2 10.2 0 0 0 12 1.8Z"/></svg>
-        </a>
-      </nav>
-
-      <div class="chain">
-        <canvas id="baseline" aria-hidden="true"></canvas>
-      </div>
+      <ul class="links" aria-label="Contact">
+        <li><a href="mailto:adihansoty@gmail.com">email</a></li>
+        <li><a href="https://www.linkedin.com/in/adityahansoty/" target="_blank" rel="noopener">linkedin</a></li>
+        <li><a href="https://github.com/ahansoty" target="_blank" rel="noopener">github</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">resume</a></li>
+      </ul>
     </div>
+    <figure class="portrait">
+      <img src="media/portrait.webp" alt="Portrait of Aditya Hansoty" width="320" height="400">
+    </figure>
   </header>
 
-  <section class="row about">
-    <p class="rail">About</p>
-    <div class="content">
-      <p>I'm a <strong>biomedical engineering</strong> student at the University of Michigan, minoring in computer science.</p>
-      <p>My interests lie at the intersection of the body and a machine, with the goal of improving quality of life.</p>
-      <p>Currently, I'm a systems engineering intern with the <a href="https://www.med.navy.mil/Naval-Medical-Research-Command/R-D-Commands/Naval-Medical-Research-Unit-San-Antonio/" target="_blank" rel="noopener">Department of the Navy</a>, designing deep learning pipelines for an early-hemorrhage wearable, and an exoskeleton research intern at the <a href="https://locolab.robotics.umich.edu/index.html" target="_blank" rel="noopener">Locomotor Control Systems Lab</a>.</p>
-      <p>Previously, I've worked as a summer research intern at the <a href="https://rehab-robotics.lab.uic.edu/" target="_blank" rel="noopener">University of Illinois Chicago Rehabilitation Robotics Lab</a> and at <a href="https://www.uchicagomedicine.org/cancer/education-outreach/student-education/high-school-undergraduate/researchstart" target="_blank" rel="noopener">UChicago Medicine</a>, where I contributed to projects spanning wearable robotics, prosthetic systems, and biomedical research.</p>
+  <div class="bio">
+    <p>I'm a biomedical engineering student at the University of Michigan, minoring in computer science. I build wearables, prosthetics, and exoskeletons where hardware, signal processing, and machine learning meet.</p>
+    <p>Currently, I'm an undergraduate researcher in the <a href="https://locolab.robotics.umich.edu/index.html" target="_blank" rel="noopener">Locomotor Control Systems Lab</a>. Previously, I worked at <a href="https://www.med.navy.mil/Naval-Medical-Research-Command/R-D-Commands/Naval-Medical-Research-Unit-San-Antonio/" target="_blank" rel="noopener">Naval Medical Research Unit San Antonio</a>, the <a href="https://rehab-robotics.lab.uic.edu/" target="_blank" rel="noopener">UIC Rehabilitation Robotics Lab</a>, and <a href="https://www.uchicagomedicine.org/cancer/education-outreach/student-education/high-school-undergraduate/researchstart" target="_blank" rel="noopener">UChicago Medicine</a>.</p>
+  </div>
+
+  <h2 id="research">research</h2>
+
+  <article class="research" data-gallery="uic-rrl" data-title="AR gait biofeedback and a powered ankle-foot prosthesis">
+    <div class="media-row">
+      <figure class="media">
+        <video muted loop playsinline preload="none" poster="media/uic-rrl/ar-gait.webp" data-src="media/uic-rrl/ar-gait.mp4" aria-label="Step-length feedback pixel-streamed to the display during walking"></video>
+      </figure>
+      <figure class="media">
+        <video muted loop playsinline preload="none" poster="media/uic-rrl/afp.webp" data-src="media/uic-rrl/afp.mp4" aria-label="Treadmill trial with the powered ankle-foot prosthesis"></video>
+      </figure>
     </div>
-  </section>
-
-  <section class="row work" aria-roledescription="carousel" aria-label="Projects">
-    <p class="rail">Work</p>
-    <div class="content">
-      <div class="controls">
-        <div class="ticks" role="tablist" aria-label="Choose a project">
-          <button data-go="0" aria-label="Project 1"><i></i></button>
-          <button data-go="1" aria-label="Project 2"><i></i></button>
-          <button data-go="2" aria-label="Project 3"><i></i></button>
-          <button data-go="3" aria-label="Project 4"><i></i></button>
-          <button data-go="4" aria-label="Project 5"><i></i></button>
-          <span class="count"><b id="cur">01</b> / 05</span>
-        </div>
-        <div class="arrows">
-          <button id="prev" aria-label="Previous project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button id="next" aria-label="Next project">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="stage">
-        <div class="viewport">
-          <div class="track" id="track">
-
-            <article class="card" role="group" aria-label="Project 1 of 5">
-              <figure class="media">
-                <video src="media/afp.mp4" poster="media/afp.jpg"
-                       autoplay muted loop playsinline preload="metadata"></video>
-              </figure>
-              <div class="strip">
-                <button class="thumb" data-img="media/afp-lab.jpg" aria-label="Rehabilitation Robotics Lab, UIC"></button>
-                <button class="thumb" data-img="media/afp-encoder-cap.jpg" aria-label="Encoder cap, CAD"></button>
-                <button class="thumb" data-img="media/afp-encoder-base.jpg" aria-label="Encoder base, CAD"></button>
-              </div>
-              <div class="card-body">
-                <p class="meta"><b>01</b>/05 &nbsp;·&nbsp; Rehabilitation Robotics Lab, UIC</p>
-                <h3>Ankle-foot prosthesis development</h3>
-                <p class="blurb">A powered ankle-foot prosthesis taken through 10 human subject trials: TwinCAT operation, Vicon calibration, and synchronized EMG, ECG, and metabolic cost capture. Threaded encoder caps designed in SolidWorks and CNC machined.</p>
-                <p class="tags">SolidWorks · CNC · TwinCAT · Python · EMG / ECG · MATLAB<span class="note">Workshop paper, IROS 2026</span></p>
-              </div>
-            </article>
-
-            <article class="card" role="group" aria-label="Project 2 of 5">
-              <figure class="media">
-                <video src="media/ar-gait.mp4" poster="media/ar-gait.jpg"
-                       autoplay muted loop playsinline preload="metadata"></video>
-              </figure>
-              <div class="strip">
-                <button class="thumb" data-video="media/ar-latency.mp4" data-poster="media/ar-latency.jpg" aria-label="Latency test, bar driven by heel height"></button>
-                <button class="thumb" data-img="media/ar-hololens.jpg" aria-label="HoloLens 2"></button>
-              </div>
-              <div class="card-body">
-                <p class="meta"><b>02</b>/05 &nbsp;·&nbsp; Rehabilitation Robotics Lab, UIC</p>
-                <h3>Augmented Reality Feedback</h3>
-                <p class="blurb">A signal-agnostic <a href="https://github.com/ahansoty/ar-visual-feedback-platform" target="_blank" rel="noopener">open source AR platform</a> that pixel-streams arbitrary LSL biosignals into a HoloLens 2; sole developer. Motion-to-photon latency was 120 ms on the headset versus 119 ms on a wired monitor (validated against injected delays up to 1 s), and in a two-participant pilot, AR step-length guidance reduced gait asymmetry by 41% and 53%.</p>
-                <p class="tags">Unity · C# · Python · Vicon · WebSockets<span class="note">Submitted to ICRA 2027</span></p>
-              </div>
-            </article>
-
-            <article class="card" role="group" aria-label="Project 3 of 5">
-              <figure class="media">
-                <video src="media/taptrack.mp4" poster="media/taptrack.jpg"
-                       autoplay muted loop playsinline preload="metadata"></video>
-              </figure>
-              <div class="strip">
-                <button class="thumb" data-video="media/taptrack-voice.mp4" data-poster="media/taptrack-voice.jpg" aria-label="Voice test on the wrist"></button>
-                <button class="thumb" data-img="media/taptrack-dashboard.jpg" aria-label="Clinician dashboard, live from the wrist"></button>
-                <button class="thumb" data-img="media/taptrack-dose-response.jpg" aria-label="Dose response and daily heatmap, 14 days"></button>
-                <button class="thumb" data-img="media/taptrack-imessage.jpg" aria-label="Care agent replies over iMessage"></button>
-              </div>
-              <div class="card-body">
-                <p class="meta"><b>03</b>/05 &nbsp;·&nbsp; MHacks 2026</p>
-                <h3>TapTrack PD</h3>
-                <p class="blurb">A <a href="https://github.com/ahansoty/taptrack-pd" target="_blank" rel="noopener">wrist-worn Parkinson's tracker</a> on a FREE-WILi that runs a one-minute MDS-UPDRS motor check (hand flips, tremor via FFT, alternating taps, voice) with ElevenLabs voice guidance. Results are tagged with time since the last dose and stored in TimescaleDB so clinicians can see medication kick in and wear off, while Fetch.ai agents and iMessage alerts keep caregivers in the loop.</p>
-                <p class="tags">FREE-WILi · Python · FastAPI · TimescaleDB · Fetch.ai<span class="note">1st Place, Tiger Data Track · MHacks 2026</span></p>
-              </div>
-            </article>
-
-            <article class="card" role="group" aria-label="Project 4 of 5">
-              <figure class="media">
-                <img src="media/tibial-plate-cover.png" alt="SolidWorks model of the 10-hole Ti-6Al-4V tibial locking compression plate">
-              </figure>
-              <div class="strip">
-                <button class="thumb" data-img="media/tibial-plate-assembly-iso.png" aria-label="Plate on a fractured tibia model, CAD"></button>
-                <button class="thumb" data-img="media/tibial-plate-plate-iso.png" aria-label="Parametric 10-hole locking plate, CAD"></button>
-                <button class="thumb" data-img="media/tibial-plate-fea-bending.png" aria-label="Four-point bending (ASTM F382), von Mises stress"></button>
-                <button class="thumb" data-img="media/tibial-plate-vonmises.png" aria-label="Four-point bending, von Mises stress, top view"></button>
-                <button class="thumb" data-img="media/tibial-plate-torsion.png" aria-label="Torsion, 10 N·m, stress intensity"></button>
-                <button class="thumb" data-img="media/tibial-plate-deflection.png" aria-label="Four-point bending, resultant displacement"></button>
-                <button class="thumb" data-img="media/tibial-plate-simulink-diagram.png" aria-label="Simulink healing model, block diagram"></button>
-                <button class="thumb" data-img="media/tibial-plate-simulink-results.png" aria-label="Plate stress and load share over 12 weeks of healing"></button>
-              </div>
-              <div class="card-body">
-                <p class="meta"><b>04</b>/05 &nbsp;·&nbsp; Personal project</p>
-                <h3>Tibial Fracture Fixation Plate (ASTM F382)</h3>
-                <p class="blurb">Parametric <a href="https://github.com/ahansoty/tibial-plate-f382" target="_blank" rel="noopener">locking compression plate</a> designed in SolidWorks and validated to ASTM F382 via finite element analysis. Bending FOS 1.73, torsion FOS 2.36. Parallel Simulink model simulates fracture healing load transfer over 12 weeks.</p>
-                <p class="tags">SolidWorks · FEA · ASTM · Simulink</p>
-              </div>
-            </article>
-
-            <article class="card" role="group" aria-label="Project 5 of 5">
-              <figure class="media">
-                <video src="media/emg-demo.mp4" poster="media/emg-demo.jpg"
-                       autoplay muted loop playsinline preload="metadata"></video>
-              </figure>
-              <div class="strip">
-                <button class="thumb" data-video="media/emg-grasp.mp4" data-poster="media/emg-grasp.jpg" aria-label="Grasping a container"></button>
-                <button class="thumb" data-img="media/emg-wiring.jpg" aria-label="Schematic, signal and power"></button>
-                <button class="thumb" data-img="media/emg-assembly.jpg" aria-label="Gripper assembly, CAD"></button>
-                <button class="thumb" data-img="media/emg-arm1.jpg" aria-label="Linkage arm, left"></button>
-                <button class="thumb" data-img="media/emg-arm2.jpg" aria-label="Linkage arm, right"></button>
-                <button class="thumb" data-img="media/emg-bottom.jpg" aria-label="Housing, base plate"></button>
-                <button class="thumb" data-img="media/emg-lid.jpg" aria-label="Housing, lid"></button>
-              </div>
-              <div class="card-body">
-                <p class="meta"><b>05</b>/05 &nbsp;·&nbsp; Personal project</p>
-                <h3>EMG-controlled prosthetic gripper</h3>
-                <p class="blurb">A 3D-printed two-finger gripper driven by surface EMG: MG996R servo, MyoWare 2.0 sensor, and Arduino Uno on a separate supply to stop servo stutter under load. An <a href="https://github.com/ahansoty/emg-gesture-gripper" target="_blank" rel="noopener">LDA classifier</a> on five time-domain features separates rest, open and fist at 99.4% accuracy, trained on 9,000 labelled windows.</p>
-                <p class="tags">SolidWorks · Arduino · Python · scikit-learn</p>
-              </div>
-            </article>
-
-          </div>
-        </div>
-
-      </div>
+    <div class="text">
+      <h3>AR gait biofeedback and a powered ankle-foot prosthesis</h3>
+      <p class="where">Rehabilitation Robotics Lab, UIC &middot; May to Sept. 2026</p>
+      <p class="abs">AR headsets can deliver gait feedback anywhere, but most systems build each visualization into the headset app. As sole developer, I built an <a href="https://github.com/ahansoty/ar-visual-feedback-platform" target="_blank" rel="noopener">open-source platform</a> that renders feedback on a host PC and pixel-streams it to a HoloLens 2, so any LSL biosignal can drive it. Headset latency matched a wired monitor (120.2 vs. 119.2 ms), and in a 2-participant pilot, AR step-length guidance cut asymmetry by 41% and 53%.</p>
+      <p class="abs">On the lab's powered ankle-foot prosthesis, I ran TwinCAT control and 100 Hz Vicon gait capture across 10 human-subject trials, processed EMG, ECG, and metabolic data, and designed and CNC-machined its encoder caps.</p>
+      <ul class="pubs">
+        <li>
+          <span class="pub-title">Pixel-Streaming Augmented Reality for Real-Time Gait Guidance: Latency Characterization and Preliminary Results</span>
+          <span class="authors"><b>Aditya Hansoty</b>, et al.</span>
+          <span class="tag live">ICRA 2027 &middot; in review</span><span class="tag">first author</span>
+        </li>
+        <li>
+          <span class="pub-title">Multimodal Error-Augmented Gait Adaptation Using a Wearable Hip Exoskeleton and Visual Feedback Distortion</span>
+          <span class="authors">et al., <b>Aditya Hansoty</b></span>
+          <span class="tag">IROS 2026 workshop</span><span class="tag">co-author</span>
+        </li>
+      </ul>
+      <p class="more"><a href="https://github.com/ahansoty/ar-visual-feedback-platform" target="_blank" rel="noopener">code</a></p>
     </div>
-  </section>
+  </article>
+
+  <!-- LocoLab figures are held back until the lab approves them. To enable:
+       1. remove "media/locolab/" from .gitignore and commit that folder
+       2. add data-gallery="locolab" to the <article> below
+       3. uncomment the preview block below
+  <div class="media-row one">
+    <figure class="media contain">
+      <img src="media/locolab/spaghetti.webp" alt="Predicted knee flexion vs. normative target over the gait cycle for held-out stroke strides, 4 IMUs and 2 paretic-leg IMUs" loading="lazy" decoding="async" width="1600" height="1000">
+    </figure>
+  </div>
+  -->
+  <article class="research" data-title="Fewer IMUs for a stroke knee exoskeleton">
+    <div class="text">
+      <h3>Fewer IMUs for a stroke knee exoskeleton</h3>
+      <p class="where">Locomotor Control Systems Lab, University of Michigan &middot; Sept. 2026 to present</p>
+      <span class="authors"><b>Aditya Hansoty</b></span>
+      <p class="abs">The M-BLUE powered knee exoskeleton estimates knee angle with a neural network fed by four IMUs, and every sensor is one more thing to strap on, wire, and calibrate. I benchmarked 7 IMU configurations (1 to 4 sensors) on 50 stroke and 138 able-bodied participants with grouped 5-fold cross-validation: 2 IMUs on the paretic leg added only 1.13&deg; RMSE. I validated the networks by replaying Raspberry Pi exoskeleton IMU logs in real time and designed a causal 6 Hz low-pass input filter to cut sensor-noise error on real brace data.</p>
+      <p class="abs">Now redesigning the exoskeleton's hip belt and dorsal motor-housing mount in SolidWorks.</p>
+      <span class="tag live">ongoing</span><span class="tag">undergraduate research</span>
+    </div>
+  </article>
+
+  <h2 id="projects">projects</h2>
+
+  <div class="projects">
+
+    <article class="project" data-gallery="taptrack" data-title="Parkinson's Monitoring Wearable">
+      <figure class="media">
+        <video muted loop playsinline preload="none" poster="media/taptrack/taptrack.webp" data-src="media/taptrack/taptrack.mp4" aria-label="One-minute motor check running on the wrist"></video>
+      </figure>
+      <h3>Parkinson's Monitoring Wearable</h3>
+      <p>TapTrack PD: a wrist wearable that runs a one-minute motor check, spots tremor with an FFT, and lands results on a clinician dashboard in about 1 s.</p>
+      <p class="result">1st place, MHacks 2026 Tiger Data Track</p>
+      <p class="more"><a href="https://github.com/ahansoty/taptrack-pd" target="_blank" rel="noopener">code</a></p>
+    </article>
+
+    <article class="project" data-gallery="emg-gripper" data-title="EMG-Controlled Prosthetic Gripper">
+      <figure class="media">
+        <video muted loop playsinline preload="none" poster="media/emg-gripper/demo.webp" data-src="media/emg-gripper/demo.mp4" aria-label="Forearm EMG opening and closing the gripper"></video>
+      </figure>
+      <h3>EMG-Controlled Prosthetic Gripper</h3>
+      <p>Flex your forearm, the gripper closes. A 3D-printed myoelectric gripper with an LDA classifier on surface EMG.</p>
+      <p class="result">99.4% real-time accuracy on 3 gestures</p>
+      <p class="more"><a href="https://github.com/ahansoty/emg-gesture-gripper" target="_blank" rel="noopener">code</a></p>
+    </article>
+
+    <article class="project" data-gallery="tibial-plate" data-title="Tibial Locking Compression Plate">
+      <figure class="media contain">
+        <img src="media/tibial-plate/preview.webp" alt="FEA of the locking plate in four-point bending, von Mises stress" loading="lazy" decoding="async" width="1600" height="1000">
+      </figure>
+      <h3>Tibial Locking Compression Plate</h3>
+      <p>A parametric Ti-6Al-4V plate in SolidWorks, bent and twisted in FEA to ASTM F382.</p>
+      <p class="result">Factors of safety 1.73 (bending) and 2.36 (torsion)</p>
+      <p class="more"><a href="https://github.com/ahansoty/tibial-plate-f382" target="_blank" rel="noopener">code</a></p>
+    </article>
+
+  </div>
+
+  <footer>
+    <a href="mailto:adihansoty@gmail.com">adihansoty@gmail.com</a>
+    <span>Last updated December 2026</span>
+  </footer>
 
 </main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lb-title"></span>
+    <span class="lb-tools"><span class="lb-count" aria-live="polite"></span>
+      <button class="lb-close" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </span>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button class="lb-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p class="lb-cap"></p>
+</div>
 
 <script>
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-12Z"/><path d="M3 10h18"/></svg>';
 
-  /* ---------------- carousel ---------------- */
-  const track = document.getElementById('track');
-  const cards = track.children;
-  const prev  = document.getElementById('prev');
-  const next  = document.getElementById('next');
-  let i = 0;
+  /* ---------- preview videos: load and play only while on screen ---------- */
 
-  const cur   = document.getElementById('cur');
-  const ticks = Array.from(document.querySelectorAll('.ticks button'));
-  const viewport = document.querySelector('.viewport');
-
-  // measured rather than hard-coded, so the card size can change freely
-  function slide() {
-    const w   = cards[0].offsetWidth;
-    const gap = parseFloat(getComputedStyle(cards[0]).marginRight) || 0;
-    const pad = parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
-    const lead = (viewport.clientWidth - w) / 2 - pad;
-    track.style.transform = 'translateX(' + (lead - i * (w + gap)) + 'px)';
+  const vids = Array.from(document.querySelectorAll('.media video[data-src]'));
+  function wake(v) {
+    if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
+    if (!reduce) { const p = v.play(); if (p) p.catch(() => {}); }
   }
-  window.addEventListener('resize', slide);
-  window.addEventListener('load', slide);
-
-  function go(n, fire) {
-    i = (n + cards.length) % cards.length;
-    slide();
-    for (let k = 0; k < cards.length; k++) {
-      cards[k].classList.toggle('current', k === i);
-      cards[k].setAttribute('aria-hidden', k !== i);
-    }
-    ticks.forEach((t, k) => t.setAttribute('aria-current', k === i));
-    cur.textContent = String(i + 1).padStart(2, '0');
-    syncVideos();
-    if (fire) contract(1);
-  }
-
-  ticks.forEach(t => t.addEventListener('click', () => go(+t.dataset.go, true)));
-  ticks.forEach(t => t.addEventListener('mouseenter', () => contract(0.3)));
-
-  /* ---------- per-card galleries ---------- */
-
-  const lb = document.createElement('div');
-  lb.className = 'lightbox';
-  lb.innerHTML = '<img alt=""><video playsinline loop controls></video><p class="lb-cap"></p>'
-                + '<button class="lb-nav lb-prev" aria-label="Previous">\u2039</button>'
-                + '<button class="lb-nav lb-next" aria-label="Next">\u203a</button>';
-  document.body.appendChild(lb);
-
-  function closeLightbox() {
-    const vid = lb.querySelector('video');
-    if (vid) vid.pause();
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-  lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); showAt(lbAt - 1); });
-  lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); showAt(lbAt + 1); });
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') showAt(lbAt + 1);
-    if (e.key === 'ArrowLeft')  showAt(lbAt - 1);
-  });
-
-  let lbSet = [], lbAt = 0;
-
-  function showAt(k) {
-    if (!lbSet.length) return;
-    lbAt = (k + lbSet.length) % lbSet.length;
-    const t   = lbSet[lbAt];
-    const im  = lb.querySelector('img');
-    const vid = lb.querySelector('video');
-    if (t.dataset.video) {
-      im.classList.add('hide');
-      vid.classList.remove('hide');
-      vid.src = t.dataset.video;
-      if (t.dataset.poster) vid.poster = t.dataset.poster;
-      const pr = vid.play(); if (pr) pr.catch(() => {});
-    } else {
-      vid.pause();
-      vid.classList.add('hide');
-      im.classList.remove('hide');
-      im.src = t.dataset.img;
-    }
-    lb.querySelector('.lb-cap').textContent = t.getAttribute('aria-label') || '';
-  }
-
-  document.querySelectorAll('.strip').forEach(strip => {
-    const thumbs = Array.from(strip.querySelectorAll('.thumb'));
-    if (!thumbs.length) { strip.style.display = 'none'; return; }
-
-    thumbs.forEach((t, k) => {
-      t.style.backgroundImage = 'url("' + (t.dataset.img || t.dataset.poster) + '")';
-      t.addEventListener('click', e => {
-        e.stopPropagation();
-        lbSet = thumbs; showAt(k);
-        lb.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-  });
-
-  // clicking a peeking card brings it forward
-  Array.from(cards).forEach((c, k) =>
-    c.addEventListener('click', () => { if (k !== i) go(k, true); }));
-
-  /* play the visible card only: saves data and battery on phones,
-     and covers browsers that block autoplay until you interact */
-  function syncVideos() {
-    for (let k = 0; k < cards.length; k++) {
-      const v = cards[k].querySelector('video');
-      if (!v) continue;
-      if (k === i) { const pr = v.play(); if (pr) pr.catch(() => {}); }
-      else if (!v.paused) v.pause();
-    }
-  }
-  window.addEventListener('load', syncVideos);
-  ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(e =>
-    window.addEventListener(e, syncVideos, { once: true, passive: true }));
-
-  next.addEventListener('click', () => go(i + 1, true));
-  prev.addEventListener('click', () => go(i - 1, true));
-  [prev, next].forEach(b => b.addEventListener('mouseenter', () => contract(0.32)));
-  document.querySelectorAll('[data-fires]').forEach(el =>
-    el.addEventListener('mouseenter', () => contract(0.5)));
-
-  document.addEventListener('keydown', e => {
-    if (lb.classList.contains('open')) return;
-    if (e.key === 'ArrowRight') go(i + 1, true);
-    if (e.key === 'ArrowLeft')  go(i - 1, true);
-  });
-
-  let x0 = null;
-  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive:true});
-  track.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 45) go(i + (dx < 0 ? 1 : -1), true);
-    x0 = null;
-  }, {passive:true});
-
-  go(0, false);
-
-  /* ---------------- linear rail ----------------
-     The carriage rides the margin column as you scroll; the stop
-     for whichever section you're reading fills in. */
-
-  const page     = document.querySelector('.page');
-  const railEl   = document.querySelector('.stage-rail');
-  const carriage = document.querySelector('.carriage');
-  const about    = document.querySelector('.about');
-  const work     = document.querySelector('.work');
-
-  function offsetIn(el) {
-    return el.getBoundingClientRect().top + window.scrollY;
-  }
-
-  function layoutRail() {
-    const r = page.getBoundingClientRect();
-    railEl.style.left = (r.left + 8) + 'px';
-    moveCarriage();
-  }
-
-  /* grab the gear and drag it like a scrollbar thumb */
-  let dragging = false, grabOffset = 0;
-
-  carriage.addEventListener('pointerdown', e => {
-    dragging = true;
-    grabOffset = e.clientY - carriage.getBoundingClientRect().top;
-    try { carriage.setPointerCapture(e.pointerId); } catch (_) {}
-    document.body.classList.add('dragging');
-    e.preventDefault();
-  });
-
-  carriage.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const railTop = railEl.getBoundingClientRect().top;
-    const travel  = Math.max(1, railEl.clientHeight - COG);
-    const y = Math.min(travel, Math.max(0, e.clientY - railTop - grabOffset));
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo(0, (y / travel) * max);
-  });
-
-  ['pointerup', 'pointercancel'].forEach(ev =>
-    carriage.addEventListener(ev, e => {
-      dragging = false;
-      document.body.classList.remove('dragging');
-      try { carriage.releasePointerCapture(e.pointerId); } catch (_) {}
-    }));
-
-  const COG = 19;                       // gear diameter, px
-  const CIRC = Math.PI * COG;           // one full turn per circumference
-
-  function moveCarriage() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    const travel = Math.max(0, railEl.clientHeight - COG);
-    const y = p * travel;
-    carriage.style.transform =
-      'translateY(' + y + 'px) rotate(' + (y / CIRC) * 360 + 'deg)';
-  }
-
-  window.addEventListener('scroll', moveCarriage, { passive: true });
-  window.addEventListener('resize', layoutRail);
-  window.addEventListener('load', layoutRail);
-  layoutRail();
-
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        const stop = e.target.querySelector('.rail');
-        if (stop) stop.classList.toggle('active', e.isIntersecting);
-      });
-    }, { rootMargin: '-40% 0px -40% 0px' });
-    [about, work].forEach(s => io.observe(s));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) wake(e.target); else if (!e.target.paused) e.target.pause();
+    }), { rootMargin: '120px 0px' });
+    vids.forEach(v => io.observe(v));
+  } else vids.forEach(wake);
+
+  /* ---------- galleries ----------
+     Each entry names a folder under media/ that holds its files and a
+     gallery.json list of { file, poster?, caption }. */
+
+  const lb      = document.querySelector('.lb');
+  const stage   = lb.querySelector('.lb-stage');
+  const cap     = lb.querySelector('.lb-cap');
+  const count   = lb.querySelector('.lb-count');
+  const titleEl = lb.querySelector('.lb-title');
+  const main    = document.getElementById('main');
+  const cache   = {};
+  let items = [], at = 0, base = '', opener = null, el = null;
+
+  function load(name) {
+    if (!cache[name]) cache[name] = fetch('media/' + name + '/gallery.json')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(err => { delete cache[name]; throw err; });
+    return cache[name];
   }
 
-  /* ---------------- signal in ----------------
-     Resting muscle is never perfectly flat, and it fires when it
-     does work. Quiet until the page is used. */
+  function isVideo(f) { return /\.(mp4|webm|mov)$/i.test(f); }
 
-  const cvs = document.getElementById('baseline');
-  const ctx = cvs.getContext('2d');
-  let W = 0, H = 0, buf = [];
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = cvs.clientWidth; H = cvs.clientHeight;
-    cvs.width = Math.round(W * dpr);
-    cvs.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.max(2, Math.round(W / 2)), old = buf;
-    buf = new Array(n).fill(0);
-    for (let k = 0; k < Math.min(n, old.length); k++) buf[k] = old[k];
+  function show(k) {
+    if (!items.length) return;
+    at = (k + items.length) % items.length;
+    const it = items[at];
+    if (el) { if (el.pause) el.pause(); el.remove(); }
+    if (isVideo(it.file)) {
+      el = document.createElement('video');
+      el.src = base + it.file;
+      if (it.poster) el.poster = base + it.poster;
+      el.controls = true; el.loop = true; el.muted = true; el.playsInline = true;
+      if (!reduce) el.autoplay = true;
+    } else {
+      el = document.createElement('img');
+      el.src = base + it.file;
+      el.alt = it.caption || '';
+      el.decoding = 'async';
+    }
+    stage.insertBefore(el, stage.firstChild);
+    cap.textContent = it.caption || '';
+    count.textContent = (at + 1) + ' / ' + items.length;
+    const multi = items.length > 1;
+    lb.querySelector('.lb-prev').hidden = !multi;
+    lb.querySelector('.lb-next').hidden = !multi;
+    // warm the next still so stepping through feels instant
+    const nx = items[(at + 1) % items.length];
+    if (nx && !isVideo(nx.file)) new Image().src = base + nx.file;
   }
 
-  let env = 0, hold = 0;
-
-  function contract(strength) {
-    if (reduce) return;
-    env  = Math.max(env, strength);
-    hold = Math.round(7 * strength);
+  function open(entry, from) {
+    const name = entry.dataset.gallery;
+    opener = from || document.activeElement;
+    load(name).then(list => {
+      items = list; base = 'media/' + name + '/';
+      titleEl.textContent = entry.dataset.title || '';
+      lb.hidden = false; lb.classList.add('open');
+      document.body.classList.add('locked');
+      main.inert = true;
+      vids.forEach(v => v.pause());
+      show(0);
+      lb.querySelector('.lb-close').focus();
+    }).catch(() => {});
   }
 
-  // tracking along the line keeps the signal excited
-  let lastMove = 0;
-  cvs.addEventListener('mouseenter', () => contract(0.6));
-  cvs.addEventListener('mousemove', () => {
-    const t = performance.now();
-    if (t - lastMove > 120) { lastMove = t; contract(0.6); }
+  function close() {
+    if (el) { if (el.pause) el.pause(); el.remove(); el = null; }
+    lb.classList.remove('open'); lb.hidden = true;
+    document.body.classList.remove('locked');
+    main.inert = false;
+    vids.forEach(v => { if (v.src && !reduce && v.getBoundingClientRect().bottom > 0 && v.getBoundingClientRect().top < innerHeight) v.play().catch(() => {}); });
+    if (opener) opener.focus();
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach(entry => {
+    const b = document.createElement('button');
+    b.className = 'folder';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Open media gallery: ' + (entry.dataset.title || ''));
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.innerHTML = FOLDER;
+    b.addEventListener('click', () => open(entry, b));
+    b.addEventListener('pointerenter', () => load(entry.dataset.gallery).catch(() => {}), { once: true });
+    entry.appendChild(b);
+    const m = entry.querySelector('.media');
+    if (m) m.addEventListener('click', () => open(entry, b));
   });
 
-  function sample() {
-    if (hold > 0) hold--; else env *= 0.955;
-    const rest  = (Math.random() - 0.5) * 0.07;
-    const spike = env > 0.01 ? (Math.random() - 0.5) * 2 * env : 0;
-    return Math.max(-1, Math.min(1, rest + spike));
-  }
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
 
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    const mid = Math.round(H / 2) + 0.5;
-    ctx.strokeStyle = '#DFD6C6';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(W, mid); ctx.stroke();
+  // a click on the dark surround (not the media, caption or buttons) closes
+  lb.addEventListener('click', e => {
+    if (e.target === lb || e.target === stage || e.target.classList.contains('lb-bar')) close();
+  });
 
-    ctx.strokeStyle = '#B9451F';
-    ctx.globalAlpha = .9;
-    ctx.lineWidth = 1.2;
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    for (let k = 0; k < buf.length; k++) {
-      const x = (k / (buf.length - 1)) * W;
-      const y = mid - buf[k] * (mid - 3);
-      k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowRight') show(at + 1);
+    else if (e.key === 'ArrowLeft') show(at - 1);
+    else if (e.key === 'Tab') {
+      const f = Array.from(lb.querySelectorAll('button, video[controls]')).filter(x => !x.hidden && x.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      else if (i === -1) { e.preventDefault(); f[0].focus(); }
     }
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
+  });
 
-  function tick(){ buf.unshift(sample()); buf.pop(); draw(); requestAnimationFrame(tick); }
-
-  resize();
-  window.addEventListener('resize', resize);
-  if (reduce) { draw(); } else { tick(); }
+  // swipe left or right on touch screens
+  let x0 = null, y0 = null;
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
 })();
 </script>
 </body>

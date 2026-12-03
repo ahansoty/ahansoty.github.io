@@ -1,0 +1,9 @@
+[
+  { "file": "fea-bending.webp", "caption": "ASTM F382 four-point bending, 500 N: von Mises stress, factor of safety 1.73" },
+  { "file": "torsion.webp", "caption": "Torsion, 10 N·m: stress intensity, factor of safety 2.36" },
+  { "file": "vonmises-top.webp", "caption": "Four-point bending, top view: peak stress at the holes inside the loading span" },
+  { "file": "deflection.webp", "caption": "Four-point bending: resultant displacement" },
+  { "file": "cover.webp", "caption": "10-hole Ti-6Al-4V locking compression plate, SolidWorks render" },
+  { "file": "assembly.webp", "caption": "Plate on a fractured tibia model, SolidWorks" },
+  { "file": "healing.webp", "caption": "Simulink model: plate stress and load share over 12 weeks of healing" }
+]

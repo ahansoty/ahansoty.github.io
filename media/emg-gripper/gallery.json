@@ -1,0 +1,9 @@
+[
+  { "file": "demo.mp4", "poster": "demo.webp", "caption": "Forearm EMG opens and closes the gripper in real time" },
+  { "file": "grasp.mp4", "poster": "grasp.webp", "caption": "Grasping a container" },
+  { "file": "assembly.webp", "caption": "Gripper assembly, SolidWorks" },
+  { "file": "arm1.webp", "caption": "Linkage arm, left" },
+  { "file": "arm2.webp", "caption": "Linkage arm, right" },
+  { "file": "bottom.webp", "caption": "Housing base plate" },
+  { "file": "lid.webp", "caption": "Housing lid" }
+]

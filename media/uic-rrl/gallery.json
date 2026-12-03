@@ -1,0 +1,8 @@
+[
+  { "file": "ar-gait.mp4", "poster": "ar-gait.webp", "caption": "Step-length feedback rendered on the host PC and pixel-streamed to the display during walking" },
+  { "file": "ar-latency.mp4", "poster": "ar-latency.webp", "caption": "Latency test: on-screen bar driven by heel height from Vicon" },
+  { "file": "afp.mp4", "poster": "afp.webp", "caption": "Treadmill trial with the powered ankle-foot prosthesis" },
+  { "file": "lab.webp", "caption": "Rehabilitation Robotics Lab, UIC: treadmill, Vicon, and prosthesis control rig" },
+  { "file": "encoder-cap.webp", "caption": "Threaded encoder cap, SolidWorks model" },
+  { "file": "encoder-base.webp", "caption": "Encoder base, SolidWorks model" }
+]
