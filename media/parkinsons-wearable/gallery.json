@@ -1,5 +1,5 @@
 [
-  { "file": "taptrack.mp4", "poster": "taptrack.webp", "caption": "One-minute motor check on the wrist: hand flips, holding still, taps, result" },
+  { "file": "demo.mp4", "poster": "demo.webp", "caption": "One-minute motor check on the wrist: hand flips, holding still, taps, result" },
   { "file": "voice.mp4", "poster": "voice.webp", "caption": "Voice test on the wrist" },
   { "file": "dashboard.webp", "caption": "Clinician dashboard, updated live from the wrist" }
 ]
