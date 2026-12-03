@@ -104,7 +104,7 @@
     background: rgba(227,218,199,.6);
     cursor: zoom-in;
   }
-  .thumb.spacer{ display: none; }
+  canvas.thumb{ cursor: default; }
   .media{ position: relative; flex-shrink: 0; }
   .media .thumb{ display: block; }
   .row > .media{ width: 100%; }
@@ -144,7 +144,6 @@
     .row{ flex-direction: row; gap: 1rem; }
     .row > .media{ width: auto; }
     .thumb{ width: 8rem; height: 5rem; }
-    .thumb.spacer{ display: block; visibility: hidden; height: 1px; }
     .body{ flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
     .abs{ display: block; }
     .meta{ text-align: right; }
@@ -220,7 +219,7 @@
         <h1>Aditya Hansoty</h1>
         <div class="icons in-icons">
           <div>
-            <a href="mailto:adihansoty@gmail.com" aria-label="Email"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a>
+            <a href="mailto:ahansoty@umich.edu" aria-label="Email"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a>
             <a href="https://www.linkedin.com/in/adityahansoty/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg></a>
             <a href="https://github.com/ahansoty" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM252.8 8c-138.7 0-244.8 105.3-244.8 244 0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1 100-33.2 167.8-128.1 167.8-239 0-138.7-112.5-244-251.2-244zM105.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
             <a href="resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF)"><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM112 256l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64l160 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-160 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg></a>
@@ -234,7 +233,7 @@
 
     <div class="stack">
       <section id="about">
-        <p>I'm an undergrad at the <a class="u" href="https://umich.edu" target="_blank" rel="noopener noreferrer">University of Michigan</a> studying biomedical engineering with a minor in computer science. I build wearables, prosthetics, and exoskeletons at the intersection of hardware, signal processing, and machine learning, and I'm currently an undergraduate researcher in the <a class="u" href="https://locolab.robotics.umich.edu/index.html" target="_blank" rel="noopener noreferrer">Locomotor Control Systems Lab</a>. I previously worked at <a class="u" href="https://www.med.navy.mil/Naval-Medical-Research-Command/R-D-Commands/Naval-Medical-Research-Unit-San-Antonio/" target="_blank" rel="noopener noreferrer">Naval Medical Research Unit San Antonio</a>, the <a class="u" href="https://rehab-robotics.lab.uic.edu/" target="_blank" rel="noopener noreferrer">UIC Rehabilitation Robotics Lab</a>, and <a class="u" href="https://www.uchicagomedicine.org/cancer/education-outreach/student-education/high-school-undergraduate/researchstart" target="_blank" rel="noopener noreferrer">UChicago Medicine</a>.</p>
+        <p>I'm an undergraduate at the <a class="u" href="https://umich.edu" target="_blank" rel="noopener noreferrer">University of Michigan</a> studying biomedical engineering and computer science. I work on robots, wearables, and signals, and am a researcher at the <a class="u" href="https://locolab.robotics.umich.edu/index.html" target="_blank" rel="noopener noreferrer">Locomotor Control Systems Lab</a>. Previously, I was an engineering intern with the <a class="u" href="https://www.med.navy.mil/Naval-Medical-Research-Command/R-D-Commands/Naval-Medical-Research-Unit-San-Antonio/" target="_blank" rel="noopener noreferrer">US Department of the Navy</a>, detecting hemorrhage from wearable sensors.</p>
       </section>
 
       <div class="stack in-content">
@@ -243,22 +242,42 @@
           <h2><span>research</span><span class="rule"></span></h2>
           <ul class="research">
 
-            <li data-gallery="uic-rrl" data-title="AR gait biofeedback and a powered ankle-foot prosthesis">
+            <li data-gallery="afp" data-title="Human-in-the-loop tuning of a powered ankle-foot prosthesis">
               <div class="row">
                 <div class="media">
-                  <video class="thumb" muted loop playsinline preload="none" poster="media/uic-rrl/ar-gait.webp" data-src="media/uic-rrl/ar-gait.mp4" aria-label="Step-length feedback pixel-streamed to the display during walking"></video>
+                  <video class="thumb" style="object-position: 50% 70%" autoplay muted loop playsinline preload="none" poster="media/afp/afp.webp" data-src="media/afp/thumb.mp4" aria-label="Treadmill walking with the powered ankle-foot prosthesis"></video>
                   <button type="button" class="folder" aria-haspopup="dialog"><svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/></svg></button>
                 </div>
                 <div class="body">
                   <div>
-                    <span class="title">AR Gait Biofeedback and a Powered Ankle-Foot Prosthesis</span><br>
+                    <span class="title">Human-in-the-Loop Tuning of a Powered Ankle-Foot Prosthesis</span><br>
+                    <!-- full IROS author list still to be added -->
                     <span class="authors"><strong>Aditya Hansoty</strong></span>
-                    <p class="abs">AR headsets can deliver gait feedback anywhere, but most systems build each visualization into the headset app. As sole developer, I built an open-source platform that renders feedback on a host PC and pixel-streams it to a HoloLens 2, so any LSL biosignal can drive it. Headset latency matched a wired monitor (120.2 vs. 119.2 ms), and in a 2-participant pilot, AR step-length guidance cut asymmetry by 41% and 53%. On the lab's powered ankle-foot prosthesis, I ran TwinCAT control and 100 Hz Vicon gait capture across 10 human-subject trials, processed EMG, ECG, and metabolic data, and designed and CNC-machined its encoder caps.</p>
+                    <p class="abs">Designed and CNC-machined the prosthesis's threaded encoder caps in SolidWorks, ran its TwinCAT control, and led 100 Hz Vicon gait capture across 10 human-subject trials with EMG, ECG, and metabolic data.</p>
                   </div>
                   <div class="meta">
                     <div>Rehabilitation Robotics Lab, UIC</div>
-                    <div class="muted">ICRA 2027, first author (in review)</div>
-                    <div class="muted">IROS 2026 workshop, co-author</div>
+                    <div class="muted">IROS 2026 workshop</div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li data-gallery="ar-feedback" data-title="Real-time AR feedback for an ankle prosthesis">
+              <div class="row">
+                <div class="media">
+                  <video class="thumb" autoplay muted loop playsinline preload="none" poster="media/ar-feedback/ar-gait.webp" data-src="media/ar-feedback/thumb.mp4" aria-label="Step-length feedback pixel-streamed to the display during walking"></video>
+                  <button type="button" class="folder" aria-haspopup="dialog"><svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/></svg></button>
+                </div>
+                <div class="body">
+                  <div>
+                    <span class="title">Real-Time AR Feedback for an Ankle Prosthesis</span><br>
+                    <span class="authors">Ronak Vyas, <strong>Aditya Hansoty</strong>, Myunghee Kim</span>
+                    <p class="abs">Built a platform that renders gait feedback on a PC and pixel-streams it to a HoloLens 2. Latency matched a wired monitor (120.2 vs. 119.2 ms), and AR step-length guidance cut asymmetry by 41% and 53% in a pilot.</p>
+                  </div>
+                  <div class="meta">
+                    <div>Rehabilitation Robotics Lab, UIC</div>
+                    <div class="muted">ICRA 2027 (in review)</div>
                     <div><a href="https://github.com/ahansoty/ar-visual-feedback-platform" target="_blank" rel="noopener noreferrer">[code]</a></div>
                   </div>
                 </div>
@@ -268,20 +287,18 @@
             <!-- LocoLab figures are held back until the lab approves them. To enable:
                  1. remove "media/locolab/" from .gitignore and commit that folder
                  2. add data-gallery="locolab" to the <li> below
-                 3. replace the spacer with the commented thumbnail block below -->
-            <li data-title="Fewer IMUs for a stroke knee exoskeleton">
+                 3. add this folder button after the canvas below:
+                 <button type="button" class="folder" aria-haspopup="dialog"><svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/></svg></button> -->
+            <li data-title="Minimal-IMU knee-angle estimation for a stroke exoskeleton">
               <div class="row">
-                <div class="thumb spacer" aria-hidden="true"></div>
-                <!-- swap the spacer above for this block when enabling:
                 <div class="media">
-                  <img class="thumb" src="media/locolab/spaghetti.webp" alt="Predicted knee flexion vs. normative target over the gait cycle for held-out stroke strides" loading="lazy" decoding="async" width="1600" height="1000">
-                  <button type="button" class="folder" aria-haspopup="dialog"><svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/></svg></button>
-                </div> -->
+                  <canvas class="thumb nn" role="img" aria-label="Animation: IMU signals pass through a neural network that outputs knee angle over the gait cycle"></canvas>
+                </div>
                 <div class="body">
                   <div>
-                    <span class="title">Fewer IMUs for a Stroke Knee Exoskeleton</span><br>
+                    <span class="title">Minimal-IMU Knee-Angle Estimation for a Stroke Exoskeleton</span><br>
                     <span class="authors"><strong>Aditya Hansoty</strong></span>
-                    <p class="abs">The M-BLUE powered knee exoskeleton estimates knee angle with a neural network fed by four IMUs, and every sensor is one more thing to strap on, wire, and calibrate. I benchmarked 7 IMU configurations (1 to 4 sensors) on 50 stroke and 138 able-bodied participants with grouped 5-fold cross-validation: 2 IMUs on the paretic leg added only 1.13&deg; RMSE. I validated the networks by replaying Raspberry Pi exoskeleton IMU logs in real time and designed a causal 6 Hz low-pass input filter to cut sensor-noise error on real brace data. Now redesigning the exoskeleton's hip belt and dorsal motor-housing mount in SolidWorks.</p>
+                    <p class="abs">Benchmarked 7 IMU configurations for the M-BLUE knee exoskeleton's neural network on 50 stroke and 138 able-bodied participants: 2 paretic-leg IMUs added only 1.13&deg; RMSE. Validated on replayed exoskeleton logs with a causal low-pass input filter.</p>
                   </div>
                   <div class="meta">
                     <div>Locomotor Control Systems Lab, UMich</div>
@@ -349,7 +366,7 @@
   <div class="foot in-foot">
     <div>
       <p>Last updated: December 2026</p>
-      <p>adihansoty [at] gmail [dot] com</p>
+      <p>ahansoty [at] umich [dot] edu</p>
     </div>
   </div>
 </div>
@@ -377,7 +394,7 @@
   const vids = Array.from(document.querySelectorAll('video.thumb[data-src]'));
   function wake(v) {
     if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; }
-    if (!reduce) { const p = v.play(); if (p) p.catch(() => {}); }
+    const p = v.play(); if (p) p.catch(() => {});
   }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -385,6 +402,118 @@
     }), { rootMargin: '120px 0px' });
     vids.forEach(v => io.observe(v));
   } else vids.forEach(wake);
+
+  /* ---------- knee-angle network thumbnail ----------
+     Three IMU traces feed a small network whose output draws a knee angle
+     curve over the gait cycle. Illustrative only, not lab data. */
+
+  document.querySelectorAll('canvas.nn').forEach(cv => {
+    const ctx = cv.getContext('2d');
+    const layers = [3, 5, 5, 1];
+    const PERIOD = 2.2;                       // seconds per gait cycle
+    let W = 0, H = 0, running = false, t0 = performance.now();
+
+    function size() {
+      const d = Math.min(window.devicePixelRatio || 1, 3);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    // knee flexion over one stride: loading bump, then the swing peak
+    const knee = p => 5 + 13 * Math.exp(-(((p - .14) / .07) ** 2)) + 55 * Math.exp(-(((p - .71) / .11) ** 2));
+    // three IMU channels: thigh, shank, foot, each a few harmonics of the stride
+    const imu = (k, p) => {
+      const a = 2 * Math.PI * p;
+      return [Math.sin(a + .3) + .35 * Math.sin(2 * a + 1),
+              Math.sin(a - .9) + .5 * Math.sin(2 * a - .2) + .2 * Math.sin(3 * a),
+              .8 * Math.sin(a - 1.8) + .6 * Math.sin(3 * a + .4)][k];
+    };
+
+    function nodes() {
+      const x0 = W * .34, x1 = W * .66, out = [];
+      layers.forEach((n, i) => {
+        const x = x0 + (x1 - x0) * i / (layers.length - 1);
+        const gap = Math.min(H * .17, (H * .8) / n);
+        out.push(Array.from({ length: n }, (_, j) => ({ x, y: H / 2 + (j - (n - 1) / 2) * gap })));
+      });
+      return out;
+    }
+
+    function draw(now) {
+      const t = (now - t0) / 1000, ph = (t / PERIOD) % 1;
+      ctx.clearRect(0, 0, W, H);
+      const N = nodes(), r = Math.max(2.2, H * .028);
+
+      // inputs: scrolling IMU traces, each ending at an input node
+      const ix0 = W * .04, ix1 = W * .27;
+      for (let k = 0; k < 3; k++) {
+        const yc = N[0][k].y, amp = H * .065;
+        ctx.beginPath();
+        for (let x = ix0; x <= ix1; x += 1) {
+          const p = ph - (ix1 - x) / (ix1 - ix0) * .9;
+          const y = yc - amp * imu(k, p);
+          x === ix0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#8d7862'; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ix1 + 2, yc); ctx.lineTo(N[0][k].x - r - 1, yc);
+        ctx.strokeStyle = '#d0c3aa'; ctx.lineWidth = .8; ctx.stroke();
+      }
+
+      // edges with signal pulses moving layer to layer
+      for (let i = 0; i < N.length - 1; i++) {
+        for (const a of N[i]) for (const b of N[i + 1]) {
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = 'rgba(141,120,98,.28)'; ctx.lineWidth = .7; ctx.stroke();
+        }
+        const local = ((t * 1.6) - i * .33) % 1;
+        if (local > 0 && local < .9) {
+          const f = local / .9;
+          N[i].forEach((a, ai) => N[i + 1].forEach((b, bi) => {
+            if ((ai + bi + i) % 2) return;
+            ctx.beginPath();
+            ctx.arc(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, Math.max(.9, r * .38), 0, 7);
+            ctx.fillStyle = 'rgba(88,69,56,.75)'; ctx.fill();
+          }));
+        }
+      }
+      // nodes light up as the pulses reach them
+      N.forEach((col, i) => col.forEach((n, j) => {
+        const act = .5 + .5 * Math.sin(2 * Math.PI * (t * 1.6 - i * .33) + j * 1.3);
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7);
+        ctx.fillStyle = `rgba(88,69,56,${.15 + .75 * act})`; ctx.fill();
+        ctx.strokeStyle = '#584538'; ctx.lineWidth = .8; ctx.stroke();
+      }));
+
+      // output: knee angle drawn across the gait cycle
+      const ox0 = W * .73, ox1 = W * .96, top = H * .16, bot = H * .84;
+      const out = N[N.length - 1][0];
+      ctx.beginPath(); ctx.moveTo(out.x + r + 1, out.y); ctx.lineTo(ox0 - 3, out.y);
+      ctx.strokeStyle = '#d0c3aa'; ctx.lineWidth = .8; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ox0, bot); ctx.lineTo(ox1, bot);
+      ctx.strokeStyle = '#d8ccb4'; ctx.lineWidth = 1; ctx.stroke();
+      const Y = p => bot - (knee(p) / 70) * (bot - top);
+      // last stride, faded
+      ctx.beginPath();
+      for (let p = ph; p <= 1; p += .01) { const x = ox0 + (ox1 - ox0) * p; p === ph ? ctx.moveTo(x, Y(p)) : ctx.lineTo(x, Y(p)); }
+      ctx.strokeStyle = 'rgba(59,47,38,.18)'; ctx.lineWidth = 1.3; ctx.stroke();
+      // this stride so far
+      ctx.beginPath();
+      for (let p = 0; p <= ph; p += .005) { const x = ox0 + (ox1 - ox0) * p; p === 0 ? ctx.moveTo(x, Y(p)) : ctx.lineTo(x, Y(p)); }
+      ctx.strokeStyle = '#3b2f26'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(ox0 + (ox1 - ox0) * ph, Y(ph), Math.max(1.8, r * .8), 0, 7);
+      ctx.fillStyle = '#3b2f26'; ctx.fill();
+
+      if (running) requestAnimationFrame(draw);
+    }
+
+    size();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (!running) draw(performance.now()); }).observe(cv);
+    const start = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) start(); else running = false; })).observe(cv);
+    } else start();
+    draw(performance.now());
+  });
 
   /* ---------- galleries ----------
      Each entry names a folder under media/ that holds its files and a
@@ -458,7 +587,7 @@
     page.inert = false;
     vids.forEach(v => {
       const r = v.getBoundingClientRect();
-      if (v.src && !reduce && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
+      if (v.src && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
     });
     if (opener) opener.focus();
   }

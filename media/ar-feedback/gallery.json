@@ -1,0 +1,4 @@
+[
+  { "file": "ar-gait.mp4", "poster": "ar-gait.webp", "caption": "Step-length feedback rendered on the host PC and pixel-streamed to the display during walking" },
+  { "file": "ar-latency.mp4", "poster": "ar-latency.webp", "caption": "Latency test: on-screen bar driven by heel height from Vicon" }
+]
